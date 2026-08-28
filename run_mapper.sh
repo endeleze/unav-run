@@ -16,9 +16,9 @@ DATA_TEMP_ROOT="/mnt/data/UNav-IO/temp"
 DATA_FINAL_ROOT="/mnt/data/UNav-IO/data"
 FEATURE_MODEL="DinoV2Salad"
 
-PLACES=("New_York_City")
-BUILDINGS=("LOH")
-FLOORS=("9_floor")
+PLACES=("New_York_University")
+BUILDINGS=("Langone")
+FLOORS=("16dogup")
 
 # ------------- Main Batch Processing Loop ------------
 

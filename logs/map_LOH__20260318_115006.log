@@ -1,0 +1,132 @@
+[SLAM] Running for 10_floor
+[2026-03-18 15:50:12.225] [I] config file loaded: /data/equirectangular.yaml
+--start-timestamp is not set. using system timestamp.
+If --no-sleep is set without --start-timestamp, timestamps may overlap between multiple runs.
+[2026-03-18 15:50:12.226] [I] 
+original version of OpenVSLAM,
+Copyright (C) 2019,
+National Institute of Advanced Industrial Science and Technology (AIST)
+All rights reserved.
+stella_vslam (the changes after forking from OpenVSLAM),
+Copyright (C) 2022, stella-cv, All rights reserved.
+
+This is free software,
+and you are welcome to redistribute it under certain conditions.
+See the LICENSE file.
+
+Camera:
+  name: Insta360
+  setup: monocular
+  model: equirectangular
+  fps: 29.97
+  cols: 3840
+  rows: 1920
+  color_order: BGR
+Preprocessing:
+  min_size: 800
+  mask_rectangles:
+    -
+      - 0.0
+      - 1.0
+      - 0.0
+      - 0.1
+    -
+      - 0.0
+      - 1.0
+      - 0.84
+      - 1.0
+    -
+      - 0.0
+      - 0.2
+      - 0.7
+      - 1.0
+    -
+      - 0.8
+      - 1.0
+      - 0.7
+      - 1.0
+Feature:
+  name: default ORB feature extraction setting
+  scale_factor: 1.2
+  num_levels: 8
+  ini_fast_threshold: 20
+  min_fast_threshold: 7
+Mapping:
+  keyframe_insert_interval: 7
+  baseline_dist_thr_ratio: 0.02
+  redundant_obs_ratio_thr: 0.95
+LoopDetector:
+  enabled: true
+  reject_by_graph_distance: true
+  min_distance_on_graph: 50
+SocketPublisher:
+  image_quality: 80
+PatchMatch:
+  enabled: true
+  cols: 640
+  rows: 320
+  min_patch_std_dev: 0
+  patch_size: 7
+  patchmatch_iterations: 4
+  min_score: 0.1
+  min_consistent_views: 3
+  depthmap_queue_size: 5
+  depthmap_same_depth_threshold: 0.08
+  min_views: 1
+  pointcloud_queue_size: 4
+  pointcloud_same_depth_threshold: 0.08
+  min_stereo_score: 0
+
+[2026-03-18 15:50:12.226] [I] loading ORB vocabulary: /data/orb_vocab.fbow
+[2026-03-18 15:50:12.325] [I] load orb_params "default ORB feature extraction setting"
+[2026-03-18 15:50:12.326] [I] startup SLAM system
+[2026-03-18 15:50:12.326] [I] start mapping module
+[2026-03-18 15:50:12.326] [I] start global optimization module
+[2026-03-18 15:50:12.326] [I] start dense module
+processing video "/data/New_York_City/LOH/10_floor/10_floor.mp4"
+[2026-03-18 15:50:12.838] [I] initialization succeeded with E
+[2026-03-18 15:50:12.864] [I] new map created with 203 points: frame 0 - frame 1
+[2026-03-18 15:54:56.005] [I] detect loop: keyframe 24 - keyframe 131
+[2026-03-18 15:54:56.021] [I] pause mapping module
+[2026-03-18 15:54:56.180] [I] resume mapping module
+[2026-03-18 15:54:56.180] [I] start loop bundle adjustment
+[2026-03-18 15:54:57.561] [I] finish loop bundle adjustment
+[2026-03-18 15:54:57.561] [I] updating the map with pose propagation
+[2026-03-18 15:54:57.562] [I] pause mapping module
+[2026-03-18 15:54:57.609] [I] resume mapping module
+[2026-03-18 15:54:57.609] [I] updated the map
+finished processing videos
+[2026-03-18 15:55:39.273] [I] terminate global optimization module
+[2026-03-18 15:55:39.274] [I] terminate mapping module
+[2026-03-18 15:55:39.276] [I] terminate dense module
+[2026-03-18 15:55:39.276] [I] shutdown SLAM system
+[2026-03-18 15:55:39.280] [I] dump frame trajectory in "TUM" format from frame 0 to frame 3003 (3004 frames)
+[2026-03-18 15:55:39.298] [I] dump keyframe trajectory in "TUM" format from keyframe 0 to keyframe 140 (141 keyframes)
+median tracking time: 0.0962517[s]
+mean tracking time: 0.102789[s]
+[2026-03-18 15:55:39.305] [I] save the PLY file of point cloud to /data/New_York_City/LOH/10_floor/stella_vslam_dense/output_cloud.ply
+[2026-03-18 15:56:28.687] [I] Save the map database to /data/New_York_City/LOH/10_floor/stella_vslam_dense/final_map.msg
+[2026-03-18 15:56:28.693] [I] clear BoW database
+[2026-03-18 15:56:29.423] [I] clear map database
+[✓] SLAM done for 10_floor
+[✓] YAML written to: /mnt/data/UNav-IO/temp/equirectangular.yaml.
+Starting UNav mapping pipeline...
+[*] Launching SLAM for floor '10_floor' on GPU 0
+[!] Removed existing container: vslam_10_floor
+[Stage 1] Dense SLAM mapping completed in 384.09 seconds.
+slicing:   0%|          | 0/141 [00:00<?, ?it/s]slicing:   1%|          | 1/141 [00:01<02:48,  1.20s/it]slicing:   1%|▏         | 2/141 [00:02<02:24,  1.04s/it]slicing:   2%|▏         | 3/141 [00:03<02:15,  1.02it/s]slicing:   3%|▎         | 4/141 [00:04<02:21,  1.03s/it]slicing:   4%|▎         | 5/141 [00:05<02:24,  1.06s/it]slicing:   4%|▍         | 6/141 [00:06<02:25,  1.08s/it]slicing:   5%|▍         | 7/141 [00:07<02:22,  1.07s/it]slicing:   6%|▌         | 8/141 [00:08<02:20,  1.06s/it]slicing:   6%|▋         | 9/141 [00:09<02:19,  1.06s/it]slicing:   7%|▋         | 10/141 [00:10<02:19,  1.06s/it]slicing:   8%|▊         | 11/141 [00:11<02:16,  1.05s/it]slicing:   9%|▊         | 12/141 [00:12<02:10,  1.01s/it]slicing:   9%|▉         | 13/141 [00:13<02:06,  1.01it/s]slicing:  10%|▉         | 14/141 [00:14<02:07,  1.00s/it]slicing:  11%|█         | 15/141 [00:15<02:08,  1.02s/it]slicing:  11%|█▏        | 16/141 [00:16<02:07,  1.02s/it]slicing:  12%|█▏        | 17/141 [00:17<02:07,  1.03s/it]slicing:  13%|█▎        | 18/141 [00:18<02:06,  1.03s/it]slicing:  13%|█▎        | 19/141 [00:19<02:05,  1.03s/it]slicing:  14%|█▍        | 20/141 [00:20<02:04,  1.03s/it]slicing:  15%|█▍        | 21/141 [00:21<02:01,  1.01s/it]slicing:  16%|█▌        | 22/141 [00:22<01:56,  1.02it/s]slicing:  16%|█▋        | 23/141 [00:23<01:56,  1.02it/s]slicing:  17%|█▋        | 24/141 [00:24<01:52,  1.04it/s]slicing:  18%|█▊        | 25/141 [00:25<01:51,  1.04it/s]slicing:  18%|█▊        | 26/141 [00:26<01:49,  1.05it/s]slicing:  19%|█▉        | 27/141 [00:27<01:45,  1.08it/s]slicing:  20%|█▉        | 28/141 [00:28<01:41,  1.11it/s]slicing:  21%|██        | 29/141 [00:28<01:40,  1.11it/s]slicing:  21%|██▏       | 30/141 [00:29<01:37,  1.14it/s]slicing:  22%|██▏       | 31/141 [00:30<01:35,  1.16it/s]slicing:  23%|██▎       | 32/141 [00:31<01:34,  1.16it/s]slicing:  23%|██▎       | 33/141 [00:32<01:35,  1.13it/s]slicing:  24%|██▍       | 34/141 [00:33<01:40,  1.07it/s]slicing:  25%|██▍       | 35/141 [00:34<01:42,  1.03it/s]slicing:  26%|██▌       | 36/141 [00:35<01:44,  1.01it/s]slicing:  26%|██▌       | 37/141 [00:36<01:44,  1.01s/it]slicing:  27%|██▋       | 38/141 [00:37<01:44,  1.02s/it]slicing:  28%|██▊       | 39/141 [00:38<01:44,  1.02s/it]slicing:  28%|██▊       | 40/141 [00:39<01:42,  1.02s/it]slicing:  29%|██▉       | 41/141 [00:40<01:40,  1.01s/it]slicing:  30%|██▉       | 42/141 [00:41<01:38,  1.01it/s]slicing:  30%|███       | 43/141 [00:42<01:35,  1.03it/s]slicing:  31%|███       | 44/141 [00:43<01:32,  1.04it/s]slicing:  32%|███▏      | 45/141 [00:44<01:32,  1.04it/s]slicing:  33%|███▎      | 46/141 [00:45<01:34,  1.01it/s]slicing:  33%|███▎      | 47/141 [00:46<01:31,  1.02it/s]slicing:  34%|███▍      | 48/141 [00:47<01:30,  1.03it/s]slicing:  35%|███▍      | 49/141 [00:48<01:31,  1.00it/s]slicing:  35%|███▌      | 50/141 [00:49<01:29,  1.02it/s]slicing:  36%|███▌      | 51/141 [00:50<01:25,  1.05it/s]slicing:  37%|███▋      | 52/141 [00:51<01:22,  1.08it/s]slicing:  38%|███▊      | 53/141 [00:52<01:19,  1.10it/s]slicing:  38%|███▊      | 54/141 [00:52<01:17,  1.12it/s]slicing:  39%|███▉      | 55/141 [00:53<01:20,  1.07it/s]slicing:  40%|███▉      | 56/141 [00:54<01:21,  1.04it/s]slicing:  40%|████      | 57/141 [00:55<01:21,  1.03it/s]slicing:  41%|████      | 58/141 [00:56<01:21,  1.02it/s]slicing:  42%|████▏     | 59/141 [00:57<01:19,  1.03it/s]slicing:  43%|████▎     | 60/141 [00:58<01:14,  1.08it/s]slicing:  43%|████▎     | 61/141 [00:59<01:11,  1.12it/s]slicing:  44%|████▍     | 62/141 [01:00<01:08,  1.15it/s]slicing:  45%|████▍     | 63/141 [01:01<01:07,  1.16it/s]slicing:  45%|████▌     | 64/141 [01:02<01:05,  1.17it/s]slicing:  46%|████▌     | 65/141 [01:02<01:04,  1.18it/s]slicing:  47%|████▋     | 66/141 [01:03<01:03,  1.18it/s]slicing:  48%|████▊     | 67/141 [01:04<01:02,  1.18it/s]slicing:  48%|████▊     | 68/141 [01:05<01:02,  1.17it/s]slicing:  49%|████▉     | 69/141 [01:06<01:02,  1.16it/s]slicing:  50%|████▉     | 70/141 [01:07<01:01,  1.16it/s]slicing:  50%|█████     | 71/141 [01:08<01:03,  1.09it/s]slicing:  51%|█████     | 72/141 [01:09<01:02,  1.10it/s]slicing:  52%|█████▏    | 73/141 [01:10<01:03,  1.06it/s]slicing:  52%|█████▏    | 74/141 [01:11<01:04,  1.04it/s]slicing:  53%|█████▎    | 75/141 [01:12<01:04,  1.03it/s]slicing:  54%|█████▍    | 76/141 [01:13<01:03,  1.02it/s]slicing:  55%|█████▍    | 77/141 [01:14<01:03,  1.01it/s]slicing:  55%|█████▌    | 78/141 [01:15<01:02,  1.00it/s]slicing:  56%|█████▌    | 79/141 [01:16<01:02,  1.00s/it]slicing:  57%|█████▋    | 80/141 [01:17<01:01,  1.01s/it]slicing:  57%|█████▋    | 81/141 [01:18<01:00,  1.01s/it]slicing:  58%|█████▊    | 82/141 [01:19<00:59,  1.01s/it]slicing:  59%|█████▉    | 83/141 [01:20<00:57,  1.01it/s]slicing:  60%|█████▉    | 84/141 [01:21<00:55,  1.03it/s]slicing:  60%|██████    | 85/141 [01:21<00:52,  1.06it/s]slicing:  61%|██████    | 86/141 [01:22<00:50,  1.09it/s]slicing:  62%|██████▏   | 87/141 [01:23<00:48,  1.11it/s]slicing:  62%|██████▏   | 88/141 [01:24<00:49,  1.08it/s]slicing:  63%|██████▎   | 89/141 [01:25<00:49,  1.05it/s]slicing:  64%|██████▍   | 90/141 [01:26<00:49,  1.03it/s]slicing:  65%|██████▍   | 91/141 [01:27<00:48,  1.02it/s]slicing:  65%|██████▌   | 92/141 [01:28<00:48,  1.02it/s]slicing:  66%|██████▌   | 93/141 [01:29<00:47,  1.01it/s]slicing:  67%|██████▋   | 94/141 [01:30<00:47,  1.01s/it]slicing:  67%|██████▋   | 95/141 [01:31<00:44,  1.03it/s]slicing:  68%|██████▊   | 96/141 [01:32<00:42,  1.06it/s]slicing:  69%|██████▉   | 97/141 [01:33<00:40,  1.10it/s]slicing:  70%|██████▉   | 98/141 [01:34<00:38,  1.12it/s]slicing:  70%|███████   | 99/141 [01:35<00:37,  1.13it/s]slicing:  71%|███████   | 100/141 [01:35<00:35,  1.15it/s]slicing:  72%|███████▏  | 101/141 [01:36<00:34,  1.17it/s]slicing:  72%|███████▏  | 102/141 [01:37<00:32,  1.18it/s]slicing:  73%|███████▎  | 103/141 [01:38<00:32,  1.17it/s]slicing:  74%|███████▍  | 104/141 [01:39<00:32,  1.14it/s]slicing:  74%|███████▍  | 105/141 [01:40<00:31,  1.15it/s]slicing:  75%|███████▌  | 106/141 [01:41<00:30,  1.14it/s]slicing:  76%|███████▌  | 107/141 [01:41<00:29,  1.14it/s]slicing:  77%|███████▋  | 108/141 [01:42<00:28,  1.14it/s]slicing:  77%|███████▋  | 109/141 [01:43<00:27,  1.15it/s]slicing:  78%|███████▊  | 110/141 [01:44<00:26,  1.16it/s]slicing:  79%|███████▊  | 111/141 [01:45<00:25,  1.16it/s]slicing:  79%|███████▉  | 112/141 [01:46<00:26,  1.09it/s]slicing:  80%|████████  | 113/141 [01:47<00:26,  1.05it/s]slicing:  81%|████████  | 114/141 [01:48<00:25,  1.07it/s]slicing:  82%|████████▏ | 115/141 [01:49<00:23,  1.09it/s]slicing:  82%|████████▏ | 116/141 [01:50<00:22,  1.11it/s]slicing:  83%|████████▎ | 117/141 [01:50<00:21,  1.12it/s]slicing:  84%|████████▎ | 118/141 [01:51<00:20,  1.10it/s]slicing:  84%|████████▍ | 119/141 [01:52<00:20,  1.07it/s]slicing:  85%|████████▌ | 120/141 [01:53<00:20,  1.04it/s]slicing:  86%|████████▌ | 121/141 [01:54<00:19,  1.02it/s]slicing:  87%|████████▋ | 122/141 [01:55<00:18,  1.02it/s]slicing:  87%|████████▋ | 123/141 [01:57<00:17,  1.00it/s]slicing:  88%|████████▊ | 124/141 [01:58<00:17,  1.00s/it]slicing:  89%|████████▊ | 125/141 [01:59<00:16,  1.01s/it]slicing:  89%|████████▉ | 126/141 [02:00<00:15,  1.01s/it]slicing:  90%|█████████ | 127/141 [02:01<00:14,  1.01s/it]slicing:  91%|█████████ | 128/141 [02:02<00:13,  1.02s/it]slicing:  91%|█████████▏| 129/141 [02:03<00:12,  1.01s/it]slicing:  92%|█████████▏| 130/141 [02:03<00:10,  1.03it/s]slicing:  93%|█████████▎| 131/141 [02:04<00:09,  1.06it/s]slicing:  94%|█████████▎| 132/141 [02:05<00:08,  1.08it/s]slicing:  94%|█████████▍| 133/141 [02:06<00:07,  1.09it/s]slicing:  95%|█████████▌| 134/141 [02:07<00:06,  1.09it/s]slicing:  96%|█████████▌| 135/141 [02:08<00:05,  1.10it/s]slicing:  96%|█████████▋| 136/141 [02:09<00:04,  1.13it/s]slicing:  97%|█████████▋| 137/141 [02:10<00:03,  1.13it/s]slicing:  98%|█████████▊| 138/141 [02:11<00:02,  1.13it/s]slicing:  99%|█████████▊| 139/141 [02:12<00:01,  1.09it/s]slicing:  99%|█████████▉| 140/141 [02:12<00:00,  1.10it/s]slicing: 100%|██████████| 141/141 [02:13<00:00,  1.11it/s]slicing: 100%|██████████| 141/141 [02:13<00:00,  1.05it/s]
+Traceback (most recent call last):
+  File "/home/unav/miniconda3/envs/unav/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/home/unav/miniconda3/envs/unav/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/home/unav/miniconda3/envs/unav/lib/python3.10/site-packages/unav/run_mapper.py", line 105, in <module>
+    main()
+  File "/home/unav/miniconda3/envs/unav/lib/python3.10/site-packages/unav/run_mapper.py", line 85, in main
+    from unav.mapper.feature_extractor import extract_features_from_dir
+  File "/home/unav/miniconda3/envs/unav/lib/python3.10/site-packages/unav/mapper/feature_extractor.py", line 4, in <module>
+    import torch
+  File "/home/unav/.local/lib/python3.10/site-packages/torch/__init__.py", line 368, in <module>
+    from torch._C import *  # noqa: F403
+ImportError: /home/unav/.local/lib/python3.10/site-packages/torch/lib/../../nvidia/cusparse/lib/libcusparse.so.12: undefined symbol: __nvJitLinkComplete_12_4, version libnvJitLink.so.12
+[Stage 2] Perspective slicing completed in 134.10 seconds.
